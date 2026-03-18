@@ -1,0 +1,12 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: SortedLinkedList API
+            description: REST API for managing type-safe sorted linked lists holding int or string values.
+            version: 1.0.0
+    areas:
+        default:
+            path_patterns:
+                - ^/api/lists
+    html_config:
+        assets_mode: bundle

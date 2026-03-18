@@ -1,0 +1,19 @@
+includes:
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/shipmonk/phpstan-rules/rules.neon
+
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    excludePaths:
+        - src/Kernel.php
+    ignoreErrors:
+        -
+            identifier: shipmonk.publicPropertyNotReadonly
+            path: src/Node.php
+        -
+            identifier: property.unusedType
+            path: src/Entity/

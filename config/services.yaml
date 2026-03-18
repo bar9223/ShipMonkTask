@@ -1,0 +1,15 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    ShipMonk\SortedLinkedList\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/Node.php'
+            - '../src/SortedLinkedList.php'
+            - '../src/Exception/'
+
+    ShipMonk\SortedLinkedList\Repository\SortedListRepositoryInterface:
+        alias: ShipMonk\SortedLinkedList\Repository\SortedListRepository

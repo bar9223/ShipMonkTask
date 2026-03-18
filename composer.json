@@ -1,0 +1,70 @@
+{
+    "name": "shipmonk/sorted-linked-list",
+    "description": "Type-safe sorted linked list for PHP holding either int or string values",
+    "license": "MIT",
+    "type": "project",
+    "keywords": [
+        "sorted",
+        "linked-list",
+        "data-structure",
+        "type-safe",
+        "generics"
+    ],
+    "require": {
+        "php": "^8.4",
+        "doctrine/doctrine-bundle": "^2.13",
+        "doctrine/doctrine-migrations-bundle": "^3.4",
+        "doctrine/orm": "^3.3",
+        "nelmio/api-doc-bundle": "^5.9",
+        "nelmio/cors-bundle": "^2.6",
+        "symfony/asset": "^8.0",
+        "symfony/console": "^7.2",
+        "symfony/dotenv": "^7.2",
+        "symfony/framework-bundle": "^7.2",
+        "symfony/runtime": "^7.2",
+        "symfony/twig-bundle": "^8.0",
+        "symfony/var-exporter": "^7.2",
+        "symfony/yaml": "^7.2"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^11.0",
+        "shipmonk/phpstan-rules": "^4.0",
+        "slevomat/coding-standard": "^8.15",
+        "squizlabs/php_codesniffer": "^3.11",
+        "symfony/browser-kit": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ShipMonk\\SortedLinkedList\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ShipMonk\\SortedLinkedList\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "symfony/runtime": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd"
+        },
+        "check": [
+            "@check:types",
+            "@check:cs",
+            "@check:tests"
+        ],
+        "check:cs": "phpcs",
+        "check:tests": "phpunit",
+        "check:types": "phpstan",
+        "fix:cs": "phpcbf"
+    }
+}

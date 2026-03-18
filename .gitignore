@@ -1,0 +1,13 @@
+/vendor/
+/cache/
+/var/
+/composer.lock
+/.idea/
+/.vscode/
+/phpstan.neon
+/.env.local
+/.env.local.php
+/.env.*.local
+/public/bundles/
+/front/node_modules/
+/front/.next/

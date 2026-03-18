@@ -1,0 +1,6 @@
+api_controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: ShipMonk\SortedLinkedList\Controller
+    type: attribute
+    prefix: /api

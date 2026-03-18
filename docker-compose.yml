@@ -1,0 +1,64 @@
+services:
+    web:
+        container_name: sorted_linked_list_web
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        depends_on:
+            db:
+                condition: service_healthy
+        volumes:
+            - .:/var/www/app
+            - ./docker/php.ini:/usr/local/etc/php/conf.d/custom.ini
+        working_dir: /var/www/app
+        ports:
+            - "8080:80"
+        healthcheck:
+            test: ["CMD", "curl", "-f", "http://localhost:80/api/lists"]
+            interval: 15s
+            timeout: 5s
+            retries: 3
+            start_period: 30s
+
+    front:
+        container_name: sorted_linked_list_front
+        build:
+            context: ./front
+            dockerfile: ../docker/front/Dockerfile
+        environment:
+            NEXT_PUBLIC_API_URL: http://localhost:8080/api
+            NODE_ENV: development
+        volumes:
+            - ./front:/var/www/app/front
+            - /var/www/app/front/node_modules
+            - /var/www/app/front/.next
+        ports:
+            - "3001:3000"
+        depends_on:
+            - web
+
+    db:
+        image: mysql:8.0
+        container_name: sorted_linked_list_db
+        restart: on-failure
+        ports:
+            - "3307:3306"
+        volumes:
+            - database_data:/var/lib/mysql
+            - ./docker/db/custom.cnf:/etc/mysql/conf.d/custom.cnf
+        environment:
+            MYSQL_ROOT_PASSWORD: root_pass
+            MYSQL_DATABASE: sorted_linked_list
+            MYSQL_USER: sorted_user
+            MYSQL_PASSWORD: sorted_pass
+            TZ: "Europe/Warsaw"
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
+
+volumes:
+    database_data:
+        name: sorted_linked_list_db
